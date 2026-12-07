@@ -11,6 +11,19 @@
 
 The server runs at zardix.com. There is nothing to install or host yourself.
 
+## What's in the data
+
+Figures as of December 2026 (live figures: [zardix.com/agents](https://zardix.com/agents)):
+
+- **700 sealed products** from 320+ sets: 490 English, 138 Japanese, 39 Korean and 33 Chinese. Booster boxes, ETBs, Pokémon Center ETBs, bundles, collections and more.
+- **115,000+ verified sales** from eBay (back to 2021) and TCGplayer (since July 2025), 20,000+ of them in the last 90 days, and **22,000+ verified live listings**.
+- **Checked before it counts.** Every listing and sale is checked for the right product, set and language (no fakes, graded or empty boxes), sealed and undamaged, not a lot, bundle, repack or accessory, and a seller with a solid reputation; sale prices far from a product's other sales are held back for review. The checks reject 59% of live listings and 16% of sales, so the prices reflect what the product itself sells for.
+- **Both marketplaces in one answer:** the lowest verified price across eBay and TCGplayer including shipping, the market price from real sales, and a deal score.
+- **Fresh:** eBay sold searches run about every hour and listing syncs several times a day; every answer says when its product was last updated.
+- **Searched names work:** "30th anniversary etb" finds the 30th Celebration ETB, and "japanese prismatic evolutions" finds Japanese Terastal Festival.
+
+Every result carries its Zardix page (`url`) and, when it has verified listings, `listings_url`, which opens that page at its eBay and TCGplayer listings. The data is free to quote with a link to the Zardix page it comes from ([terms](https://zardix.com/terms)).
+
 ## What you can ask
 
 - "What is a Destined Rivals booster box worth right now?"
@@ -24,7 +37,7 @@ The server runs at zardix.com. There is nothing to install or host yourself.
 
 | Tool | What it does |
 |---|---|
-| `search_products` | Find sealed products by name, set code or abbreviation, product type, language or variant. Returns the product id, lowest verified price, market price, deal score and Zardix URL. |
+| `search_products` | Find sealed products by name (including the names people search a set by), set code or abbreviation, product type, language or variant. Returns the product id, lowest verified price, market price, deal score, Zardix URL and listings URL. |
 | `get_product_prices` | Full price report for one product: lowest verified price and where, market price and how it was computed, deal score, 30-day trend, the 10 cheapest verified listings, and verified sales by month. |
 | `get_set_prices` | Every tracked sealed product from one set with its lowest verified price, market price and deal score. |
 | `get_top_deals` | Products whose lowest verified price is furthest below their market price right now, by language and product type. |
