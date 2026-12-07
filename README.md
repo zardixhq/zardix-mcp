@@ -1,6 +1,6 @@
 # Zardix MCP server: sealed Pokémon TCG prices
 
-[Zardix](https://zardix.com) tracks verified prices for sealed Pokémon TCG products (booster boxes, Elite Trainer Boxes, collections and more) in English, Japanese, Korean and Chinese. This repository explains how to connect AI assistants to the free Zardix MCP server, and holds its manifests (Gemini CLI extension, MCP Registry entry).
+[Zardix](https://zardix.com) tracks verified prices for sealed Pokémon TCG products (booster boxes, Elite Trainer Boxes, collections and more) in English, Japanese, Korean and Chinese. This repository explains how to connect AI assistants to the free Zardix MCP server, and holds its manifests (Open Plugins `.plugin/plugin.json` and `.mcp.json`, Gemini CLI extension, MCP Registry entry).
 
 - **URL:** `https://zardix.com/mcp`
 - **Transport:** Streamable HTTP (stateless)

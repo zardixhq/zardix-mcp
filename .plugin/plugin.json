@@ -1,0 +1,26 @@
+{
+  "$schema": "https://open-plugins.com/schemas/1.0.0/plugin.schema.json",
+  "name": "zardix",
+  "version": "1.0.0",
+  "description": "Verified prices for sealed Pokémon TCG products (booster boxes, Elite Trainer Boxes, collections) from eBay and TCGplayer sales: current prices, price checks, history, deals, set prices, releases and a monthly market index.",
+  "author": {
+    "name": "Zardix",
+    "email": "admin@zardix.com",
+    "url": "https://zardix.com"
+  },
+  "homepage": "https://zardix.com/agents",
+  "repository": "https://github.com/zardixhq/zardix-mcp",
+  "license": "MIT",
+  "keywords": [
+    "pokemon",
+    "pokemon-tcg",
+    "trading-cards",
+    "sealed",
+    "booster-box",
+    "prices",
+    "price-history",
+    "collectibles",
+    "mcp"
+  ],
+  "logo": "./assets/logo.png"
+}
