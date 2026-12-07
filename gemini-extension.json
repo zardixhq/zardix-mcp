@@ -1,0 +1,11 @@
+{
+  "name": "zardix",
+  "version": "1.0.0",
+  "description": "Verified prices for sealed Pokémon TCG products (booster boxes, Elite Trainer Boxes, collections) from eBay and TCGplayer sales, in English, Japanese, Korean and Chinese.",
+  "mcpServers": {
+    "zardix": {
+      "httpUrl": "https://zardix.com/mcp"
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}

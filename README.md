@@ -1,0 +1,117 @@
+# Zardix MCP server: sealed Pokémon TCG prices
+
+[Zardix](https://zardix.com) tracks verified prices for sealed Pokémon TCG products (booster boxes, Elite Trainer Boxes, collections and more) in English, Japanese, Korean and Chinese. This repository explains how to connect AI assistants to the free Zardix MCP server, and holds its manifests (Gemini CLI extension, MCP Registry entry).
+
+- **URL:** `https://zardix.com/mcp`
+- **Transport:** Streamable HTTP (stateless)
+- **Authentication:** none. No account or API key.
+- **Read-only:** it reports prices; it never buys, sells or takes payments.
+- **Rate limit:** 120 requests per minute per IP address.
+- **MCP Registry:** `com.zardix/prices`
+
+The server runs at zardix.com. There is nothing to install or host yourself.
+
+## What you can ask
+
+- "What is a Destined Rivals booster box worth right now?"
+- "Is $150 a good price for a Prismatic Evolutions Elite Trainer Box?"
+- "How has the Evolving Skies booster box price changed over the last year?"
+- "Which sealed products are priced furthest below their market price?"
+- "Which Pokémon TCG sets are coming out in the next few months?"
+- "How did the sealed market move last month?"
+
+## Tools
+
+| Tool | What it does |
+|---|---|
+| `search_products` | Find sealed products by name, set code or abbreviation, product type, language or variant. Returns the product id, lowest verified price, market price, deal score and Zardix URL. |
+| `get_product_prices` | Full price report for one product: lowest verified price and where, market price and how it was computed, deal score, 30-day trend, the 10 cheapest verified listings, and verified sales by month. |
+| `get_set_prices` | Every tracked sealed product from one set with its lowest verified price, market price and deal score. |
+| `get_top_deals` | Products whose lowest verified price is furthest below their market price right now, by language and product type. |
+| `evaluate_price` | Judge a price for one product against verified sales from the last 90 days and the market price. |
+| `get_price_history` | Weekly median, low and high of verified sales over 30 to 365 days. |
+| `get_releases` | Sets released in the last 60 days or coming in the next 6 months, with release dates and prices of tracked products. |
+| `get_market_report` | The monthly Zardix Sealed Index: median price change overall and by segment, biggest risers and fallers, most-sold products. |
+
+## Connect it
+
+### Claude (claude.ai or the desktop app)
+
+Zardix is in the [Claude connectors directory](https://claude.ai/directory/connectors/zardix). You can also add it under Settings → Connectors → Add custom connector, with the URL `https://zardix.com/mcp`.
+
+### Claude Code
+
+```sh
+claude mcp add --transport http zardix https://zardix.com/mcp
+```
+
+### ChatGPT
+
+With developer mode on: Settings → Apps and connectors → Create. Enter `https://zardix.com/mcp` with no authentication.
+
+### Gemini CLI
+
+```sh
+gemini extensions install https://github.com/zardixhq/zardix-mcp
+```
+
+### Cursor
+
+[Add to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=zardix&config=eyJ1cmwiOiJodHRwczovL3phcmRpeC5jb20vbWNwIn0=), or add this to `~/.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "zardix": { "url": "https://zardix.com/mcp" }
+  }
+}
+```
+
+### VS Code
+
+Add this to `.vscode/mcp.json` in your workspace, or to your user MCP configuration:
+
+```json
+{
+  "servers": {
+    "zardix": { "type": "http", "url": "https://zardix.com/mcp" }
+  }
+}
+```
+
+### OpenAI Codex CLI
+
+Add this to `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.zardix]
+url = "https://zardix.com/mcp"
+```
+
+### Other clients
+
+Any MCP client that supports Streamable HTTP can connect to `https://zardix.com/mcp` with no authentication.
+
+## What the numbers mean
+
+- **Verified listings** passed more than ten checks: right product, set and language; sealed and undamaged; not a bundle, repack, empty box or pre-order; a seller with a solid reputation. See [How we verify](https://zardix.com/about) and the [methodology](https://zardix.com/methodology).
+- **Market price:** the median of verified eBay and TCGplayer sales from the last 30 days when there are at least 10, else the last 90 days, else TCGplayer's market price.
+- **Deal score:** the lowest verified price compared with the market price. Great Deal is 10% or more below, Good Price 5–10% below, Fair Price within 5%, Above Market 5–15% above, Premium 15% or more above.
+- Prices are in US dollars and include shipping. They refresh several times a day, and every answer says when it was last updated.
+- Answers link to the Zardix page each figure comes from. The eBay and TCGplayer links on those pages are affiliate links: Zardix is paid a commission when someone buys through them, at no extra cost to the buyer.
+
+## Other ways to read the data
+
+- **Markdown:** every home, set, product and market report page has a Markdown version. Add `.md` to the URL, or request the page with `Accept: text/markdown`.
+- **llms.txt:** [zardix.com/llms.txt](https://zardix.com/llms.txt) gives an overview with links to every set.
+- **Agents page:** [zardix.com/agents](https://zardix.com/agents).
+
+## Limits
+
+Sealed products only: no single cards or graded cards. Prices are in US dollars only.
+
+## Privacy, terms and support
+
+The server needs no account and never receives your conversation, only the tool call itself. See the [privacy policy](https://zardix.com/privacy) and [terms](https://zardix.com/terms). Questions or problems: open an issue here or write to admin@zardix.com.
+
+Zardix is independent and not affiliated with The Pokémon Company, Nintendo, Creatures, GAME FREAK, eBay or TCGplayer.
