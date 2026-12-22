@@ -19,7 +19,7 @@ Get one row per product: set, product type, language, edition or version, quanti
 
 ## 2. Match rows by set
 
-Make one `get_set_prices` call per set and match rows against the list it returns. It uses fewer calls than one search per row, and it shows whether the product exists. A search by name returns the closest product even when the set has no such product.
+Make one `get_set_prices` call per set and match rows against the list it returns. It uses fewer calls than one search per row, and it shows whether the product exists. A search by name can return another product when the set does not have the one in the row, such as a tin or a case.
 
 - Record the `product_id` and the exact `name` for each row.
 - Put a row with no match under "not valued", with the reason. Do not use the nearest product as a stand-in.

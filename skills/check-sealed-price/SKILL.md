@@ -13,13 +13,13 @@ The Zardix tools return prices and a label such as "Great Deal". A label can be 
 
 A name is matched to the closest tracked product, and the numbers that come back look normal even when the match is wrong. Compare the returned `name` with the request on five points: set, product type, language, edition and retailer version.
 
-| Asked for (December 22, 2026) | Tool matched | What to do |
+| Asked for (December 22, 2026) | Tool answered | What to do |
 |---|---|---|
-| Prismatic Evolutions booster box | Prismatic Evolutions Sam's Club Bundle | Wrong product. `get_set_prices` for the set shows no booster box, so say Zardix does not track one and discard the result. |
-| Base Set booster box | The 1st Edition box, with every price empty | Wrong edition for most questions. The Unlimited box was in the "other matches" and had 30 sales in 12 months. Ask which edition, or answer for both. |
+| Prismatic Evolutions booster box | No booster box matches, with a list of the set's products | Say Zardix lists none for that set. Offer the listed products, but do not price one of them as a stand-in. |
+| Base Set booster box | The Unlimited box, with a note that the 1st Edition box has no listing or market price | The request did not say the edition. Say which one was priced, and ask which one the person has. |
 | Japanese Prismatic Evolutions | Japanese Terastal Festival Booster Box | Right product. The Japanese set has its own name, so tell the person. |
 
-- An empty price on the first match is a reason to check the other matches, not to answer "no data".
+- Only booster boxes, Elite Trainer Boxes, booster bundles and Ultra Premium Collections are held to the type in the name. For a tin, a case or any other collection, check the type of the match yourself.
 - A regular ETB, a Pokémon Center ETB and a warehouse-club bundle holding an ETB are three products with different prices.
 - A product code can match two versions of a product, such as both decks of a pair. Ask which one the person has.
 - Once the product is confirmed, pass its `product_id` in later calls so the match cannot change.
