@@ -45,7 +45,7 @@ Read `market_price_basis` in `get_product_prices`. `evaluate_price` gives the ba
 
 Two cases where the label should not stand alone:
 
-- **A "Great Deal" against TCGplayer's price while the last verified sales were lower than the listing.** Report both facts. The discount is real only against that one reference.
+- **A discount when the market price is TCGplayer's.** The label also counts the median of the product's last 1 to 5 verified sales in 12 months. That can be a single sale, so say how many there were and when. With no verified sale in 12 months there is no deal label: a listing can be 11% below the market price and still read "Fair Price". Say that no recent sale confirms the market price, and do not call it a deal.
 - **A single listing.** An asking price is not a value. On December 22, 2026 the only verified listing of the Base Set Unlimited booster box asked $100,009.99, while its 30 verified sales in 12 months had a median of $36,343.18.
 
 ## 4. Check the direction
