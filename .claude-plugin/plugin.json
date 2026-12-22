@@ -22,7 +22,7 @@
     "collectibles",
     "mcp"
   ],
-  "icon": "./assets/logo.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://zardix.com/agents",
   "supportUrl": "https://zardix.com/about",
   "privacyPolicyUrl": "https://zardix.com/privacy",
