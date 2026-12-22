@@ -1,12 +1,12 @@
 # Zardix MCP server: sealed Pokémon TCG prices
 
-[Zardix](https://zardix.com) tracks verified prices for sealed Pokémon TCG products (booster boxes, Elite Trainer Boxes, collections and more) in English, Japanese, Korean and Chinese. This repository explains how to connect AI assistants to the free Zardix MCP server, and holds its manifests (Open Plugins `.plugin/plugin.json` and `.mcp.json`, Gemini CLI extension, MCP Registry entry).
+[Zardix](https://zardix.com) tracks verified prices for sealed Pokémon TCG products (booster boxes, Elite Trainer Boxes, collections and more) in English, Japanese, Korean and Chinese. This repository explains how to connect AI assistants to the free Zardix MCP server, and holds its manifests (Claude Code plugin, Open Plugins `.plugin/plugin.json` and `.mcp.json`, Gemini CLI extension, MCP Registry entry).
 
 - **URL:** `https://zardix.com/mcp`
 - **Transport:** Streamable HTTP (stateless)
 - **Authentication:** none. No account or API key.
 - **Read-only:** it reports prices; it never buys, sells or takes payments.
-- **Rate limit:** 120 requests per minute per IP address.
+- **Rate limit:** 120 requests per minute and 300 tool calls per day (UTC) per IP address.
 - **MCP Registry:** `com.zardix/prices`
 
 The server runs at zardix.com. There is nothing to install or host yourself.
@@ -15,9 +15,9 @@ The server runs at zardix.com. There is nothing to install or host yourself.
 
 Figures as of December 2026 (live figures: [zardix.com/agents](https://zardix.com/agents)):
 
-- **700 sealed products** from 320+ sets: 490 English, 138 Japanese, 39 Korean and 33 Chinese. Booster boxes, ETBs, Pokémon Center ETBs, bundles, collections and more.
-- **115,000+ verified sales** from eBay (back to 2021) and TCGplayer (since July 2025), 20,000+ of them in the last 90 days, and **22,000+ verified live listings**.
-- **Checked before it counts.** Every listing and sale is checked for the right product, set and language (no fakes, graded or empty boxes), sealed and undamaged, not a lot, bundle, repack or accessory, and a seller with a solid reputation; sale prices far from a product's other sales are held back for review. The checks reject 59% of live listings and 16% of sales, so the prices reflect what the product itself sells for.
+- **1,000+ sealed products** from 530+ sets: 996 English, 151 Japanese, 49 Korean and 77 Chinese. Booster boxes, ETBs, Pokémon Center ETBs, bundles, collections and more.
+- **135,000+ verified sales** from eBay (back to 2021) and TCGplayer (since July 2025), 37,000+ of them in the last 90 days, and **47,000+ verified live listings**.
+- **Checked before it counts.** Every listing and sale is checked for the right product, set and language (no fakes, graded or empty boxes), sealed and undamaged, not a lot, bundle, repack or accessory, and a seller with a solid reputation; sale prices far from a product's other sales are held back for review. The checks reject 58% of live listings and 17% of sales, so the prices reflect what the product itself sells for.
 - **Both marketplaces in one answer:** the lowest verified price across eBay and TCGplayer including shipping, the market price from real sales, and a deal score.
 - **Fresh:** eBay sold searches run about every hour and listing syncs several times a day; every answer says when its product was last updated.
 - **Searched names work:** "30th anniversary etb" finds the 30th Celebration ETB, and "japanese prismatic evolutions" finds Japanese Terastal Festival.
@@ -57,6 +57,17 @@ Zardix is in the [Claude connectors directory](https://claude.ai/directory/conne
 ```sh
 claude mcp add --transport http zardix https://zardix.com/mcp
 ```
+
+### Claude Code plugin
+
+This repository is also a Claude Code plugin that adds the same server. Inside Claude Code, run:
+
+```
+/plugin marketplace add zardixhq/zardix-mcp
+/plugin install zardix@zardix
+```
+
+Use the plugin or the `claude mcp add` command above, not both.
 
 ### ChatGPT
 
@@ -109,7 +120,7 @@ Any MCP client that supports Streamable HTTP can connect to `https://zardix.com/
 
 - **Verified listings** passed more than ten checks: right product, set and language; sealed and undamaged; not a bundle, repack, empty box or pre-order; a seller with a solid reputation. See [How we verify](https://zardix.com/about) and the [methodology](https://zardix.com/methodology).
 - **Market price:** the median of verified eBay and TCGplayer sales from the last 30 days when there are at least 10, else the last 90 days, else TCGplayer's market price.
-- **Deal score:** the lowest verified price compared with the market price. Great Deal is 10% or more below, Good Price 5–10% below, Fair Price within 5%, Above Market 5–15% above, Premium 15% or more above.
+- **Deal score:** the lowest verified price compared with the market price. Great Deal is 10% or more below, Good Price 5–10% below, Fair Price within 5%, Above Market 5–15% above, Far Above Market 15% or more above.
 - Prices are in US dollars and include shipping. They refresh several times a day, and every answer says when it was last updated.
 - Answers link to the Zardix page each figure comes from. The eBay and TCGplayer links on those pages are affiliate links: Zardix is paid a commission when someone buys through them, at no extra cost to the buyer.
 

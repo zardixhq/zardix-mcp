@@ -1,0 +1,15 @@
+{
+  "name": "zardix",
+  "description": "The Zardix plugin: verified prices for sealed Pokémon TCG products.",
+  "owner": {
+    "name": "Zardix",
+    "email": "admin@zardix.com"
+  },
+  "plugins": [
+    {
+      "name": "zardix",
+      "source": "./",
+      "description": "Verified prices for sealed Pokémon TCG products (booster boxes, Elite Trainer Boxes, collections) from verified eBay and TCGplayer sales."
+    }
+  ]
+}
