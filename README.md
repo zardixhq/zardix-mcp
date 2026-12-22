@@ -1,6 +1,6 @@
 # Zardix MCP server: sealed Pokémon TCG prices
 
-[Zardix](https://zardix.com) tracks verified prices for sealed Pokémon TCG products (booster boxes, Elite Trainer Boxes, collections and more) in English, Japanese, Korean and Chinese. This repository explains how to connect AI assistants to the free Zardix MCP server, and holds its manifests (Claude Code plugin, Open Plugins `.plugin/plugin.json` and `.mcp.json`, Gemini CLI extension, MCP Registry entry).
+[Zardix](https://zardix.com) tracks verified prices for sealed Pokémon TCG products (booster boxes, Elite Trainer Boxes, collections and more) in English, Japanese, Korean and Chinese. This repository explains how to connect AI assistants to the free Zardix MCP server, and holds its manifests (Agent Plugins `plugin.json` and `mcp.json`, Claude Code plugin, Open Plugins `.plugin/plugin.json` and `.mcp.json`, Gemini CLI extension, MCP Registry entry) and two agent skills.
 
 - **URL:** `https://zardix.com/mcp`
 - **Transport:** Streamable HTTP (stateless)
@@ -46,6 +46,15 @@ Every result carries its Zardix page (`url`) and, when it has verified listings,
 | `get_releases` | Sets released in the last 60 days or coming in the next 6 months, with release dates and prices of tracked products. |
 | `get_market_report` | The monthly Zardix Sealed Index: median price change overall and by segment, biggest risers and fallers, most-sold products. |
 
+## Skills
+
+The plugin adds two [agent skills](https://agentskills.io) to the tools. They cover what the tool answers leave to the reader.
+
+- **[check-sealed-price](skills/check-sealed-price/SKILL.md)** tests a price, deal or trend before it is repeated: whether the right product was matched, how many sales the market price rests on, whether shipping or a falling market distorts the comparison, and what an offer far below market usually turns out to be.
+- **[value-sealed-collection](skills/value-sealed-collection/SKILL.md)** values an inventory file or list. It gives a subtotal for each kind of evidence, lists the rows it cannot value and compares with an earlier valuation without mixing methods.
+
+Ask, for example, "Is $150 shipped a fair price for a Prismatic Evolutions ETB?" or "Value the sealed products in inventory.csv."
+
 ## Connect it
 
 ### Claude (claude.ai or the desktop app)
@@ -60,7 +69,7 @@ claude mcp add --transport http zardix https://zardix.com/mcp
 
 ### Claude Code plugin
 
-This repository is also a Claude Code plugin that adds the same server. Inside Claude Code, run:
+This repository is also a Claude Code plugin that adds the same server and the two skills. Inside Claude Code, run:
 
 ```
 /plugin marketplace add zardixhq/zardix-mcp
@@ -68,6 +77,17 @@ This repository is also a Claude Code plugin that adds the same server. Inside C
 ```
 
 Use the plugin or the `claude mcp add` command above, not both.
+
+### GitHub Copilot CLI
+
+This repository is also a plugin marketplace that GitHub Copilot CLI can read. Register it, then install the plugin:
+
+```sh
+copilot plugin marketplace add zardixhq/zardix-mcp
+copilot plugin install zardix@zardix
+```
+
+This adds the server and the two skills.
 
 ### ChatGPT
 
