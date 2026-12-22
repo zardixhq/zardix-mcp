@@ -159,4 +159,6 @@ Sealed products only: no single cards or graded cards. Prices are in US dollars 
 
 The server needs no account and never receives your conversation, only the tool call itself. See the [privacy policy](https://zardix.com/privacy) and [terms](https://zardix.com/terms). Questions or problems: open an issue here or write to admin@zardix.com.
 
+**What leaves your machine.** Each tool call goes to zardix.com with what was asked: a product or set name, a product id or Zardix page address, filters and, for a price check, the price. Zardix counts tool calls per IP address to apply its daily limit of 300 calls, and keeps usage totals as aggregate statistics. The plugin runs no local code, starts no process and stores nothing on your machine. The `value-sealed-collection` skill has the agent read an inventory file you give it and write its result to a new file beside it; it tells the agent to send only set and product names.
+
 Zardix is independent and not affiliated with The Pokémon Company, Nintendo, Creatures, GAME FREAK, eBay or TCGplayer.
