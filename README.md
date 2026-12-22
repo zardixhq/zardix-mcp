@@ -138,10 +138,11 @@ Any MCP client that supports Streamable HTTP can connect to `https://zardix.com/
 
 ## What the numbers mean
 
-- **Verified listings** passed more than ten checks: right product, set and language; sealed and undamaged; not a bundle, repack, empty box or pre-order; a seller with a solid reputation. See [How we verify](https://zardix.com/about) and the [methodology](https://zardix.com/methodology).
+- **Verified listings** passed more than ten checks: right product, set and language; sealed and undamaged; not a bundle, repack or empty box; a seller with a solid reputation. Before a set is released, its verified listings are preorders. See [How we verify](https://zardix.com/about) and the [methodology](https://zardix.com/methodology).
 - **Market price:** the median of verified eBay and TCGplayer sales from the last 30 days when there are at least 10, else the last 90 days, else TCGplayer's market price.
 - **Deal score:** the lowest verified price compared with the market price. Great Deal is 10% or more below, Good Price 5–10% below, Fair Price within 5%, Above Market 5–15% above, Far Above Market 15% or more above.
-- Prices are in US dollars and include shipping. They refresh several times a day, and every answer says when it was last updated.
+- Prices are in US dollars. Listing prices include shipping. Sale prices and the market price have no shipping added: eBay sales count at the item price before shipping, and TCGplayer sales as sold.
+- Prices refresh several times a day, and every answer says when it was last updated.
 - Answers link to the Zardix page each figure comes from. The eBay and TCGplayer links on those pages are affiliate links: Zardix is paid a commission when someone buys through them, at no extra cost to the buyer.
 
 ## Other ways to read the data
