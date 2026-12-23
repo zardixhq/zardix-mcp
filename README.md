@@ -78,6 +78,8 @@ This repository is also a Claude Code plugin that adds the same server and the t
 
 Use the plugin or the `claude mcp add` command above, not both.
 
+The folder `plugins/zardix` holds the same plugin on its own (manifest, server, the two skills and a short README), for Claude's plugin directory. Its skills are copies of the ones in `skills/`.
+
 ### GitHub Copilot CLI
 
 This repository is also a plugin marketplace that GitHub Copilot CLI can read. Register it, then install the plugin:

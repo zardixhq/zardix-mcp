@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "zardix": {
+      "type": "http",
+      "url": "https://zardix.com/mcp"
+    }
+  }
+}
