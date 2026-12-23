@@ -48,7 +48,7 @@ Do not use `lowest_verified_price_usd` as a value. It is what a seller asks. For
 - For each tier C row, show its low to high range. If one such row makes up most of the total, say so in the first sentence.
 - With prices paid, compare only the rows that have both a value and a price paid, and say how many those are.
 
-**After fees.** The total is what the products sell for, not what a seller keeps. If the person asks what they would receive, use the "Selling one at the market price" line in the text of `get_product_prices`. It gives the amount after fees on eBay and on TCGplayer, with no shipping charged and before sales tax. For rows without that line, use the rates in the [fee calculator](https://zardix.com/pokemon-fee-calculator). Show this as a second figure.
+**After fees.** The total is what the products sell for, not what a seller keeps. If the person asks what they would receive, use the "Selling one at the market price" line in the text of `get_product_prices`. It gives the amount after fees on eBay and on TCGplayer, with no shipping charged and before sales tax. For rows without that line, use the rates of the fee calculator on the Zardix site. Show this as a second figure.
 
 ## 5. Write the result
 
@@ -71,10 +71,10 @@ Figures from the live server on December 22, 2026:
 
 | Product | Quantity | Unit value | Line value | Tier and basis |
 |---|---:|---:|---:|---|
-| [Destined Rivals Booster Box](https://zardix.com/sets/destined-rivals/booster-box) | 2 | $358.82 | $717.64 | A: 150 sales in 30 days |
-| [Surging Sparks Elite Trainer Box](https://zardix.com/sets/surging-sparks/elite-trainer-box) | 1 | $121.25 | $121.25 | A: 112 sales in 30 days |
-| [Base Set Booster Box (Unlimited Edition)](https://zardix.com/sets/base-set/booster-box/unlimited-edition) | 1 | $36,343.18 | $36,343.18 | C: 30 sales in 12 months, $14,999.99 to $57,000.00 |
+| Destined Rivals Booster Box | 2 | $358.82 | $717.64 | A: 150 sales in 30 days |
+| Surging Sparks Elite Trainer Box | 1 | $121.25 | $121.25 | A: 112 sales in 30 days |
+| Base Set Booster Box (Unlimited Edition) | 1 | $36,343.18 | $36,343.18 | C: 30 sales in 12 months, $14,999.99 to $57,000.00 |
 
-> The three products Zardix can value come to $37,182.07 as of December 22, 2026, but 98% of that is one Base Set box that sells rarely. Its sales in the last 12 months ran from $14,999.99 to $57,000.00. The other two products come to $838.89 and rest on more than 100 sales each. The Prismatic Evolutions booster box is not valued: Zardix lists 28 sealed products for that set and none is a booster box. Please check the name on the product. Prices by Zardix.
+> The three products Zardix can value come to $37,182.07 as of December 22, 2026, but 98% of that is one Base Set box that sells rarely. Its sales in the last 12 months ran from $14,999.99 to $57,000.00. The other two products come to $838.89 and rest on more than 100 sales each. The Prismatic Evolutions booster box is not valued: Zardix lists 28 sealed products for that set and none is a booster box. Please check the name on the product. Prices by Zardix (each product linked to its page).
 
 The Base Set box's only verified listing asked $100,009.99 that day. Using it as the value would have almost tripled the total.

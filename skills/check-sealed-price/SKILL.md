@@ -7,7 +7,7 @@ description: Check whether a price, deal or price trend for a sealed Pokémon TC
 
 The Zardix tools return prices and a label such as "Great Deal". A label can be correct arithmetic and still mislead: it may describe another product, rest on almost no sales, or compare unlike prices. Run the checks below before you repeat one.
 
-`evaluate_price` answers "is $X a good price", `get_product_prices` gives the full report on one product, and `get_price_history` gives the weekly sales. If the Zardix tools are not available, say so. Do not fill in prices from memory.
+`evaluate_price` answers "is this a good price for this product", `get_product_prices` gives the full report on one product, and `get_price_history` gives the weekly sales. If the Zardix tools are not available, say so. Do not fill in prices from memory.
 
 ## 1. Confirm which product was priced
 
@@ -26,7 +26,7 @@ A name is matched to the closest tracked product, and the numbers that come back
 
 ## 2. Compare like with like
 
-- **Shipping.** Pass `evaluate_price` the item price plus shipping, before sales tax. Listing prices on Zardix include shipping, but the eBay sales behind a market price are item prices before shipping ([methodology](https://zardix.com/methodology)). On a cheap product this matters: $8 shipping on a $30 tin can move an ordinary price into "Above Market". When shipping is more than about 5% of the item price, say that part of the gap may be shipping.
+- **Shipping.** Pass `evaluate_price` the item price plus shipping, before sales tax. Listing prices on Zardix include shipping, but the eBay sales behind a market price are item prices before shipping (the methodology page on the Zardix site says how each figure is built). On a cheap product this matters: $8 shipping on a $30 tin can move an ordinary price into "Above Market". When shipping is more than about 5% of the item price, say that part of the gap may be shipping.
 - **Cases.** Use the `sealed_case` figures: units per case and price per unit against one bought alone. Do not multiply a single box's price by the units. A case can cost more per unit than the same product bought singly.
 - **Different product types.** Compare on price per pack (`packs`, `price_per_pack_usd`), and say that an ETB also holds accessories.
 - **Other currencies.** Convert first, and state the rate and its date.
@@ -58,7 +58,7 @@ Two cases where the label should not stand alone:
 
 ## 5. Explain a price far below market
 
-`evaluate_price` judges a number. It has not seen the person's listing and cannot tell whether the item is genuine. When an offer is 15% or more below market, a missed detail is more likely than a bargain. Zardix's [check of eBay listings](https://zardix.com/pokemon-fakes) of English sealed products over the 90 days to December 5, 2026 found:
+`evaluate_price` judges a number. It has not seen the person's listing and cannot tell whether the item is genuine. When an offer is 15% or more below market, a missed detail is more likely than a bargain. Zardix's check of eBay listings of English sealed products over the 90 days to December 5, 2026 (published on its page about fake and misleading listings) found:
 
 | Asking price against market | Listings found | Passed every check |
 |---|---:|---:|
@@ -94,14 +94,14 @@ Figures are from the live server on December 22, 2026. Call the tools for curren
 **1. "Is $150 shipped good for a Prismatic Evolutions ETB?"**
 `evaluate_price {"query": "Prismatic Evolutions Elite Trainer Box", "price_usd": 150}`
 The match is the regular ETB, not the Pokémon Center or Sam's Club version. The basis is 430 sales in 30 days.
-> $150.00 is 27% above the $118.00 market price of the Prismatic Evolutions Elite Trainer Box, the median of 430 verified sales in the 30 days to December 22, 2026. About 1% of the 539 sales in the last 90 days were higher. The lowest verified listing was $122.00 with shipping, on eBay. [Prices by Zardix](https://zardix.com/sets/prismatic-evolutions/elite-trainer-box)
+> $150.00 is 27% above the $118.00 market price of the Prismatic Evolutions Elite Trainer Box, the median of 430 verified sales in the 30 days to December 22, 2026. About 1% of the 539 sales in the last 90 days were higher. The lowest verified listing was $122.00 with shipping, on eBay. Prices by Zardix (linked to the product's page)
 
 **2. "How has the Evolving Skies booster box moved this year?"**
 `get_price_history {"query": "Evolving Skies booster box", "days": 365}`
 The tool reports a 5% rise, from $2,187.50 to $2,300.00. The first week has 2 sales and the last has 3. The weeks between tell a different story.
-> The Evolving Skies booster box rose and then fell back. From March 9 to May 31, 2026, with 23 to 48 verified sales a week, its weekly median was $2,500.00 to $2,700.00. In the 4 full weeks to December 20, with 18 to 31 sales a week, it was $2,150.00 to $2,299.50. The 5% rise over the full year compares two weeks with 2 and 3 sales, so it says little. [Prices by Zardix](https://zardix.com/sets/evolving-skies/booster-box)
+> The Evolving Skies booster box rose and then fell back. From March 9 to May 31, 2026, with 23 to 48 verified sales a week, its weekly median was $2,500.00 to $2,700.00. In the 4 full weeks to December 20, with 18 to 31 sales a week, it was $2,150.00 to $2,299.50. The 5% rise over the full year compares two weeks with 2 and 3 sales, so it says little. Prices by Zardix (linked to the product's page)
 
 **3. "Someone offers me a Base Set booster box for $15,000. Is that a steal?"**
 `search_products {"query": "Base Set booster box"}`, then `evaluate_price {"product_id": 3176995, "price_usd": 15000}` for the Unlimited box.
 There is no market price and no deal label, so use the 12-month median, then section 5.
-> For the Unlimited edition, $15,000.00 is 59% below the $36,343.18 median of 30 verified sales in the last 12 months, which ran from $14,999.99 to $57,000.00. There are too few recent sales for a market price. A gap that size needs an explanation: which edition and language is the box, and are there photos of the wrap from every side? These figures cannot show whether this box is genuine or resealed. [Prices by Zardix](https://zardix.com/sets/base-set/booster-box/unlimited-edition)
+> For the Unlimited edition, $15,000.00 is 59% below the $36,343.18 median of 30 verified sales in the last 12 months, which ran from $14,999.99 to $57,000.00. There are too few recent sales for a market price. A gap that size needs an explanation: which edition and language is the box, and are there photos of the wrap from every side? These figures cannot show whether this box is genuine or resealed. Prices by Zardix (linked to the product's page)
