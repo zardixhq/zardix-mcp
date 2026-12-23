@@ -9,12 +9,6 @@
     "url": "https://github.com/zardixhq/zardix-mcp",
     "source": "github"
   },
-  "icons": [
-    {
-      "src": "https://zardix.com/favicon.svg",
-      "mimeType": "image/svg+xml"
-    }
-  ],
   "remotes": [
     {
       "type": "streamable-http",

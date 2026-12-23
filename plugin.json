@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "zardix",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Check prices and value collections of sealed Pokémon TCG products (booster boxes, Elite Trainer Boxes, bundles, cases) from verified eBay and TCGplayer sales. Two skills test what a price rests on before quoting it; the free Zardix MCP server supplies the data.",
   "author": {
     "name": "Zardix",
