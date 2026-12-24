@@ -22,7 +22,7 @@ Figures as of December 2026 (live figures: [zardix.com/agents](https://zardix.co
 - **Fresh:** eBay sold searches run about every hour and listing syncs several times a day; every answer says when its product was last updated.
 - **Searched names work:** "30th anniversary etb" finds the 30th Celebration ETB, and "japanese prismatic evolutions" finds Japanese Terastal Festival.
 
-Every result carries its Zardix page (`url`) and, when it has verified listings, `listings_url`, which opens that page at its eBay and TCGplayer listings. The data is free to quote with a link to the Zardix page it comes from ([terms](https://zardix.com/terms)).
+Every result carries its Zardix page (`url`) and, when it has verified listings, `listings_url`, which opens that page at its eBay and TCGplayer listings. The two product tools also return `links_for_user`: the page's listings, price chart and free price alert, ready to show to the person asking. The data is free to quote with a link to the Zardix page it comes from ([terms](https://zardix.com/terms)).
 
 ## What you can ask
 

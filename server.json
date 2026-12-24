@@ -3,7 +3,7 @@
   "name": "com.zardix/prices",
   "title": "Zardix: Pokémon TCG sealed prices",
   "description": "Sealed Pokémon TCG prices from verified eBay and TCGplayer sales and listings, deals and history.",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "websiteUrl": "https://zardix.com",
   "repository": {
     "url": "https://github.com/zardixhq/zardix-mcp",
