@@ -22,7 +22,7 @@ The server is read-only. It reports prices and never buys, sells or takes paymen
 | Tool | What it does |
 |---|---|
 | search_products | Finds sealed products by name, set code, product type, language or variant, with the lowest verified price, the market price and the deal score. |
-| get_product_prices | The full price report for one product: lowest verified price and where, market price and how it was computed, 30-day trend, the cheapest verified listings and verified sales by month. |
+| get_product_prices | The full price report for one product: lowest verified price and where, market price and how it was computed, 30-day trend, how many verified listings there are with a link to them on Zardix, and verified sales by month. Every lowest price comes with the time it was read. |
 | get_set_prices | Every tracked sealed product of one set with its prices. |
 | get_top_deals | Products whose lowest verified price is furthest below their market price, by language and product type. |
 | evaluate_price | Judges a price for one product against verified sales of the last 90 days and the market price. |

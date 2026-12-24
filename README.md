@@ -38,7 +38,7 @@ Every result carries its Zardix page (`url`) and, when it has verified listings,
 | Tool | What it does |
 |---|---|
 | `search_products` | Find sealed products by name (including the names people search a set by), set code or abbreviation, product type, language or variant. Returns the product id, lowest verified price, market price, deal score, Zardix URL and listings URL. |
-| `get_product_prices` | Full price report for one product: lowest verified price and where, market price and how it was computed, deal score, 30-day trend, the 10 cheapest verified listings, and verified sales by month. |
+| `get_product_prices` | Full price report for one product: lowest verified price and where, market price and how it was computed, deal score, 30-day trend, how many verified listings there are with a link to them on Zardix, and verified sales by month. Every lowest price comes with the time it was read. |
 | `get_set_prices` | Every tracked sealed product from one set with its lowest verified price, market price and deal score. |
 | `get_top_deals` | Products whose lowest verified price is furthest below their market price right now, by language and product type. |
 | `evaluate_price` | Judge a price for one product against verified sales from the last 90 days and the market price. |
